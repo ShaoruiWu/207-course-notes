@@ -25,10 +25,11 @@ interface Chargeable {
 ' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
 '       (with their fields and methods), then add the arrows between all four
 '       types.
+
 abstract class Vehicle {
   # make : String
   + Vehicle(make : String)
-  + maxSpeed() : int
+  + {abstract} maxSpeed() : int
 }
 
 class Car {
@@ -43,13 +44,13 @@ class ElectricCar {
   + charge() : void
 }
 
-' Car inherits from Vehicle
+' Car extends Vehicle (solid triangle generalization)
 Vehicle <|-- Car
 
-'ElectricCar inherits from Car
+' ElectricCar extends Car (solid triangle generalization)
 Car <|-- ElectricCar
 
-'ElectricCar implements Chargeable
+' ElectricCar implements Chargeable (dashed triangle realization)
 Chargeable <|.. ElectricCar
 
 @enduml
