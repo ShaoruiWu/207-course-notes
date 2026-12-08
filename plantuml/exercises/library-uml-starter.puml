@@ -29,17 +29,63 @@ abstract class Item {
 
 ' TODO: add boxes for Book and DVD. What differs between them — a whole class,
 '       or just the value of a loan-period field?
+' Item is the abstract parent; Book and DVD are subclasses. Loan period is a VALUE (returned by
+' getLoanPeriod()), not a subclass.
 
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
+' only borrowable item and implements it'
 
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
+' they all have id and can login'
 
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
+' have wo hole what item, so member and item'
 
 ' TODO: add the arrows between all of your types.
+
+class Book {
+  + getLoanPeriod() : int
+}
+
+class DVD {
+  + getLoanPeriod() : int
+}
+
+interface Borrowable {
+  + borrow() : void
+}
+
+abstract class User {
+  # id : String
+  + login() : void
+}
+
+class Member {
+  - lateFee : double
+  + placeHold(item : Item) : Hold
+  + borrow(item : Borrowable) : void
+}
+
+class Librarian {
+  + addItem(item : Item) : void
+  + waiveFee(member : Member) : void
+}
+
+class Hold {
+  - date : LocalDate
+}
+
+Item <|-- Book
+Item <|-- DVD
+Borrowable <|.. Book
+Borrowable <|.. DVD
+User <|-- Member
+User <|-- Librarian
+Member --> Hold
+Hold --> Item
 
 @enduml
